@@ -17,18 +17,14 @@
   "license": "MIT",
   "author": "Simeon Griggs <simeon@hey.com>",
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js",
-      "default": "./dist/index.mjs"
+      "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -58,9 +54,10 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
-    "@sanity/pkg-utils": "^8.0.0",
-    "@sanity/plugin-kit": "^4.0.20",
+    "@sanity/pkg-utils": "^14.3.8",
+    "@sanity/plugin-kit": "^12.3.0",
     "@sanity/semantic-release-preset": "^5.0.0",
+    "@sanity/tsconfig": "^2.2.1",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/github": "^11.0.6",
     "@semantic-release/npm": "^13.1.3",
@@ -68,8 +65,8 @@
     "@types/node": "20",
     "@types/react": "^19.0.12",
     "@types/react-dom": "^19.0.4",
-    "@typescript-eslint/eslint-plugin": "^8.43.0",
-    "@typescript-eslint/parser": "^8.43.0",
+    "@typescript-eslint/eslint-plugin": "^8.58.0",
+    "@typescript-eslint/parser": "^8.58.0",
     "eslint": "^9.28.0",
     "eslint-config-prettier": "^10.1.5",
     "eslint-plugin-prettier": "^5.4.1",
@@ -79,29 +76,36 @@
     "lint-staged": "^16.1.6",
     "prettier": "^3.6.2",
     "prettier-plugin-packagejson": "^2.5.1",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "readdirp": "^3.6.0",
     "rimraf": "^4.4.1",
-    "sanity": "^5.0.0",
+    "sanity": "^7.1.0",
     "semantic-release": "^24.2.8",
-    "styled-components": "^6.1.19",
+    "styled-components": "^6.7.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.2"
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "^19",
-    "sanity": "^5"
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "packageManager": "pnpm@10.26.1",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
   },
   "sanityPlugin": {
     "verifyPackage": {
-      "sanityV2Json": false,
-      "nodeEngine": false,
-      "eslintImports": false
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
     }
   }
 }

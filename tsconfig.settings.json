@@ -1,8 +1,10 @@
 {
-  "extends": "@sanity/pkg-utils/tsconfig/strictest.json",
+  "extends": "@sanity/tsconfig/strictest",
   "compilerOptions": {
     "rootDir": ".",
     "outDir": "dist",
+    "module": "preserve",
+    "moduleResolution": "Bundler",
     "noPropertyAccessFromIndexSignature": false,
     "noUncheckedIndexedAccess": false
   }

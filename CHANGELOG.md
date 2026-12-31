@@ -5,6 +5,15 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 4.0.0 (2026-12-31)
+
+- feat!: support Sanity Studio v6 and v7 ([4f432f6](https://github.com/SimeonGriggs/sanity-plugin-tldraw/commit/4f432f6))
+
+### BREAKING CHANGE
+
+- Now requires sanity ^6.27.0 || ^7.0.0 and react and react-dom ^19.2.2 as peer
+  dependencies, and Node.js 22.12 or later. The package is now ESM only.
+
 ## 3.0.0 (2026-01-15)
 
 - chore: update @semantic-release/npm to v13 for trusted publishing support ([2db9997](https://github.com/SimeonGriggs/sanity-plugin-tldraw/commit/2db9997))
